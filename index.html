@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Collaborative Editor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 20px;
+    }
+    main {
+      margin-top: 40px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      width: 400px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📄 Real-Time Collaborative Editor</h1>
+    <p>Edit documents together instantly</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Create a New Document</h2>
+      <button onclick="createDoc()">➕ Create Document</button>
+    </div>
+
+    <div class="card">
+      <h2>Join an Existing Document</h2>
+      <input type="text" id="docId" placeholder="Enter Document ID">
+      <button onclick="joinDoc()">🔗 Join</button>
+    </div>
+  </main>
+
+  <script>
+    function createDoc() {
+      const id = Math.random().toString(36).substring(2, 10);
+      window.location.href = `/editor.html?doc=${id}`;
+    }
+
+    function joinDoc() {
+      const id = document.getElementById('docId').value.trim();
+      if (id) {
+        window.location.href = `/editor.html?doc=${id}`;
+      } else {
+        alert("⚠️ Please enter a document ID");
+      }
+    }
+  </script>
+</body>
+</html>
+
